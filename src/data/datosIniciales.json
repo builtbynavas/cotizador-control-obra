@@ -1,0 +1,172 @@
+{
+  "parametros": {
+    "administracionPct": 10,
+    "imprevistosPct": 5,
+    "ivaSobreUtilidadPct": 19,
+    "semaforoVerdeHastaPct": 0,
+    "semaforoAmarilloHastaPct": 10
+  },
+
+  "tiposProyecto": [
+    {
+      "id": "construccionSoloManoDeObra",
+      "nombre": "Construcción solo mano de obra",
+      "utilidadPct": 30
+    },
+    {
+      "id": "construccionConMateriales",
+      "nombre": "Construcción con materiales",
+      "utilidadPct": 12
+    },
+    { "id": "consultoria", "nombre": "Consultoría", "utilidadPct": 20 }
+  ],
+
+  "consumoCombustible": [
+    { "diametroPulgadas": 3, "galonesPorMetro": 0.3 },
+    { "diametroPulgadas": 4, "galonesPorMetro": 0.45 },
+    { "diametroPulgadas": 6, "galonesPorMetro": 0.7 }
+  ],
+
+  "rubros": [
+    { "id": "equipos", "nombre": "Equipos" },
+    { "id": "materiales", "nombre": "Materiales" },
+    { "id": "manoDeObra", "nombre": "Mano de obra" },
+    { "id": "transporte", "nombre": "Transporte" },
+    { "id": "combustible", "nombre": "Combustible" },
+    { "id": "alimentacion", "nombre": "Alimentación e hidratación" },
+    { "id": "diversos", "nombre": "Diversos" }
+  ],
+
+  "catalogo": [
+    {
+      "id": "compresor",
+      "nombre": "Compresor",
+      "rubroId": "equipos",
+      "unidad": "día",
+      "precio": 450000
+    },
+    {
+      "id": "perforadora",
+      "nombre": "Perforadora",
+      "rubroId": "equipos",
+      "unidad": "día",
+      "precio": 350000
+    },
+    {
+      "id": "broca4",
+      "nombre": "Broca de 4\"",
+      "rubroId": "equipos",
+      "unidad": "unidad",
+      "precio": 2400000,
+      "vidaUtilM": 1000
+    },
+    {
+      "id": "barraAnclaje",
+      "nombre": "Barra de anclaje",
+      "rubroId": "materiales",
+      "unidad": "metro",
+      "precio": 38000
+    },
+    {
+      "id": "cementoLechada",
+      "nombre": "Cemento para lechada",
+      "rubroId": "materiales",
+      "unidad": "bulto 50 kg",
+      "precio": 34000
+    },
+    {
+      "id": "platinaTuerca",
+      "nombre": "Platina + tuerca de anclaje",
+      "rubroId": "materiales",
+      "unidad": "unidad",
+      "precio": 45000
+    },
+    {
+      "id": "operadorPerforadora",
+      "nombre": "Operador de perforadora",
+      "rubroId": "manoDeObra",
+      "unidad": "día",
+      "precio": 180000
+    },
+    {
+      "id": "ayudante",
+      "nombre": "Ayudante",
+      "rubroId": "manoDeObra",
+      "unidad": "día",
+      "precio": 95000
+    },
+    {
+      "id": "residenteObra",
+      "nombre": "Residente de obra",
+      "rubroId": "manoDeObra",
+      "unidad": "día",
+      "precio": 250000
+    },
+    {
+      "id": "movilizacionEquipos",
+      "nombre": "Movilización de equipos",
+      "rubroId": "transporte",
+      "unidad": "viaje",
+      "precio": 800000
+    },
+    {
+      "id": "acpm",
+      "nombre": "ACPM",
+      "rubroId": "combustible",
+      "unidad": "galón",
+      "precio": 16500
+    },
+    {
+      "id": "alimentacionHidratacion",
+      "nombre": "Alimentación e hidratación",
+      "rubroId": "alimentacion",
+      "unidad": "persona-día",
+      "precio": 28000
+    },
+    {
+      "id": "peaje",
+      "nombre": "Peaje",
+      "rubroId": "diversos",
+      "unidad": "paso",
+      "precio": 18000
+    }
+  ],
+
+  "actividad": {
+    "descripcion": "Perforación de metros lineales para anclajes de un talud",
+    "metros": 120,
+    "dias": 6,
+    "diametroPulgadas": 4,
+    "tipoProyectoId": "construccionConMateriales"
+  },
+
+  "lineas": [
+    { "itemId": "compresor", "base": "dias", "multiplicador": 1 },
+    { "itemId": "perforadora", "base": "dias", "multiplicador": 1 },
+    { "itemId": "broca4", "base": "metros", "multiplicador": 1 },
+    { "itemId": "barraAnclaje", "base": "metros", "multiplicador": 1 },
+    { "itemId": "cementoLechada", "base": "fija", "multiplicador": 60 },
+    { "itemId": "platinaTuerca", "base": "fija", "multiplicador": 20 },
+    { "itemId": "operadorPerforadora", "base": "dias", "multiplicador": 1 },
+    { "itemId": "ayudante", "base": "dias", "multiplicador": 3 },
+    { "itemId": "residenteObra", "base": "dias", "multiplicador": 1 },
+    { "itemId": "movilizacionEquipos", "base": "fija", "multiplicador": 2 },
+    { "itemId": "acpm", "base": "metrosPorConsumo", "multiplicador": 1 },
+    { "itemId": "alimentacionHidratacion", "base": "dias", "multiplicador": 5 },
+    { "itemId": "peaje", "base": "fija", "multiplicador": 4 }
+  ],
+
+  "real": {
+    "dias": 7,
+    "metros": 120,
+    "gastosPorRubro": {
+      "equipos": 5500000,
+      "materiales": 7350000,
+      "manoDeObra": 4850000,
+      "transporte": 1600000,
+      "combustible": 1060000,
+      "alimentacion": 980000,
+      "diversos": 72000
+    }
+  }
+}

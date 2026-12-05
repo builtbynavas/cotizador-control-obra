@@ -1,16 +1,17 @@
-# React + Vite
+# Cotizador y Control de Obra — Reto Técnico Ethos IA Consultores
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sistema web interactivo para calcular cotizaciones de obras de ingeniería geotécnica (con esquema AIU + IVA sobre utilidad) y realizar el control financiero y de rendimiento comparando lo presupuestado contra la ejecución real.
 
-Currently, two official plugins are available:
+## Stack Tecnológico
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Frontend:** React + Vite
+* **Estado Global y Persistencia:** Zustand (`persist` en `localStorage`)
+* **Estilos e Interfaz:** Tailwind CSS + DaisyUI
+* **Arquitectura:** Motor de cálculo puro desacoplado de la vista (`cotizacion.js` y `control.js`) + fuente única de datos (`datosIniciales.json`)
 
-## React Compiler
+## Instalación y Ejecución Local
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Clonar el repositorio:
+   ```bash
+   git clone [<URL_DEL_REPOSITORIO>](https://github.com/builtbynavas/cotizador-control-obra)
+   cd [<NOMBRE_DE_LA_CARPETA>](https://github.com/builtbynavas/cotizador-control-obra)

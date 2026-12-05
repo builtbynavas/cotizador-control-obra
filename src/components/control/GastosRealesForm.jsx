@@ -8,9 +8,9 @@ export default function GastosRealesForm() {
   const setGastoReal = useAppStore((s) => s.setGastoReal);
 
   return (
-    <section className="card card-border bg-base-100">
-      <div className="card-body">
-        <h2 className="card-title">Datos reales de la obra</h2>
+    <section className="card card-border border-base-300 bg-base-100 shadow-sm">
+      <div className="card-body gap-4 p-4 sm:p-5">
+        <h2 className="card-title text-base">Datos reales de la obra</h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <fieldset className="fieldset">
@@ -33,7 +33,9 @@ export default function GastosRealesForm() {
           </fieldset>
         </div>
 
-        <h3 className="mt-2 font-semibold">Gasto real por rubro (COP)</h3>
+        <h3 className="mt-1 text-sm font-semibold">
+          Gasto real por rubro (COP)
+        </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {rubros.map((rubro) => (
             <fieldset key={rubro.id} className="fieldset">

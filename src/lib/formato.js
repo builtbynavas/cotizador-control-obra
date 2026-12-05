@@ -3,11 +3,12 @@ const LOCALE = 'es-CO'
 const pesos = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
   currency: 'COP',
+  minimumFractionDigits: 2,
   maximumFractionDigits: 2,
   useGrouping: 'always', // sin esto, "es" omite el separador en números de 4 cifras
 })
 
-// Pesos colombianos sin decimales. Ej.: 26219276.8 → "$ 26.219.277"
+// Pesos colombianos con dos decimales.
 export function formatCOP(valor) {
   return pesos.format(valor)
 }

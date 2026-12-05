@@ -28,12 +28,12 @@ export default function LineasTable() {
   }));
 
   return (
-    <section className="card card-border bg-base-100">
-      <div className="card-body">
-        <h2 className="card-title">Detalle por rubro</h2>
+    <section className="card card-border border-base-300 bg-base-100 shadow-sm">
+      <div className="card-body gap-4 p-4 sm:p-5">
+        <h2 className="card-title text-base">Detalle por rubro</h2>
 
-        <div className="overflow-x-auto">
-          <table className="table table-sm">
+        <div className="overflow-x-auto rounded-box border border-base-300">
+          <table className="table table-sm min-w-[980px]">
             <thead>
               <tr>
                 <th>Ítem</th>
@@ -59,7 +59,9 @@ export default function LineasTable() {
                   <Fragment key={rubro.id}>
                     <tr className="bg-base-200 font-semibold">
                       <td colSpan={6}>{rubro.nombre}</td>
-                      <td className="text-right">{formatCOP(subtotalRubro)}</td>
+                      <td className="whitespace-nowrap text-right tabular-nums">
+                        {formatCOP(subtotalRubro)}
+                      </td>
                     </tr>
                     {filasRubro.map(({ indice, calc, linea, item }) => (
                       <tr key={indice}>
@@ -75,16 +77,18 @@ export default function LineasTable() {
                             className="w-24"
                           />
                         </td>
-                        <td className="text-sm opacity-70">
+                        <td className="text-sm text-base-content/65">
                           {ETIQUETA_BASE[linea.base]}
                           {item.vidaUtilM > 0 &&
                             ` · se cobra solo el desgaste (vida útil ${formatNumero(item.vidaUtilM)} m)`}
                         </td>
-                        <td className="text-right">
+                        <td className="whitespace-nowrap text-right tabular-nums">
                           {formatNumero(calc.cantidad)}
                         </td>
-                        <td className="text-right">{formatCOP(item.precio)}</td>
-                        <td className="text-right">
+                        <td className="whitespace-nowrap text-right tabular-nums">
+                          {formatCOP(item.precio)}
+                        </td>
+                        <td className="whitespace-nowrap text-right tabular-nums">
                           {formatCOP(calc.subtotal)}
                         </td>
                       </tr>

@@ -10,16 +10,16 @@ export default function CatalogoEditor() {
     rubros.find((r) => r.id === rubroId)?.nombre ?? rubroId;
 
   return (
-    <section className="card card-border bg-base-100">
-      <div className="card-body">
-        <h2 className="card-title">Catálogo de precios</h2>
-        <p className="text-sm opacity-70">
+    <section className="card card-border border-base-300 bg-base-100 shadow-sm">
+      <div className="card-body gap-4 p-4 sm:p-5">
+        <h2 className="card-title text-base">Catálogo de precios</h2>
+        <p className="text-sm text-base-content/65">
           Única fuente de precios: al cambiar un valor aquí se recalculan la
           cotización y el control.
         </p>
 
-        <div className="overflow-x-auto">
-          <table className="table table-sm">
+        <div className="overflow-x-auto rounded-box border border-base-300">
+          <table className="table table-sm min-w-[720px]">
             <thead>
               <tr>
                 <th>Ítem</th>
@@ -54,7 +54,7 @@ export default function CatalogoEditor() {
                         className="w-28"
                       />
                     ) : (
-                      <span className="opacity-40">—</span>
+                      <span className="text-base-content/40">—</span>
                     )}
                   </td>
                 </tr>

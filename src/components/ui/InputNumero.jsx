@@ -33,7 +33,7 @@ export default function InputNumero({
     <input
       type="number"
       step="any"
-      className={`input input-sm ${className}`}
+      className={`input input-bordered input-sm text-right tabular-nums ${className}`}
       value={texto}
       onChange={handleChange}
       onBlur={handleBlur}

@@ -10,12 +10,12 @@ export default function TablaControl() {
   const nombreRubro = (rubroId) => rubros.find((r) => r.id === rubroId).nombre;
 
   return (
-    <section className="card card-border bg-base-100">
-      <div className="card-body">
-        <h2 className="card-title">Presupuestado vs. real por rubro</h2>
+    <section className="card card-border border-base-300 bg-base-100 shadow-sm">
+      <div className="card-body gap-4 p-4 sm:p-5">
+        <h2 className="card-title text-base">Presupuestado vs. real por rubro</h2>
 
-        <div className="overflow-x-auto">
-          <table className="table table-sm">
+        <div className="overflow-x-auto rounded-box border border-base-300">
+          <table className="table table-sm min-w-205">
             <thead>
               <tr>
                 <th>Rubro</th>
@@ -30,10 +30,18 @@ export default function TablaControl() {
               {control.rubros.map((r) => (
                 <tr key={r.rubroId}>
                   <td>{nombreRubro(r.rubroId)}</td>
-                  <td className="text-right">{formatCOP(r.presupuestado)}</td>
-                  <td className="text-right">{formatCOP(r.real)}</td>
-                  <td className="text-right">{formatCOP(r.difPesos)}</td>
-                  <td className="text-right">{formatPct(r.difPct)}</td>
+                  <td className="whitespace-nowrap text-right tabular-nums">
+                    {formatCOP(r.presupuestado)}
+                  </td>
+                  <td className="whitespace-nowrap text-right tabular-nums">
+                    {formatCOP(r.real)}
+                  </td>
+                  <td className="whitespace-nowrap text-right tabular-nums">
+                    {formatCOP(r.difPesos)}
+                  </td>
+                  <td className="whitespace-nowrap text-right tabular-nums">
+                    {formatPct(r.difPct)}
+                  </td>
                   <td>
                     <Semaforo estado={r.estado} />
                   </td>
@@ -43,12 +51,16 @@ export default function TablaControl() {
             <tfoot>
               <tr className="font-semibold">
                 <td>Total</td>
-                <td className="text-right">
+                <td className="whitespace-nowrap text-right tabular-nums">
                   {formatCOP(control.cdPresupuestado)}
                 </td>
-                <td className="text-right">{formatCOP(control.totalReal)}</td>
-                <td className="text-right">{formatCOP(control.sobrecosto)}</td>
-                <td className="text-right">
+                <td className="whitespace-nowrap text-right tabular-nums">
+                  {formatCOP(control.totalReal)}
+                </td>
+                <td className="whitespace-nowrap text-right tabular-nums">
+                  {formatCOP(control.sobrecosto)}
+                </td>
+                <td className="whitespace-nowrap text-right tabular-nums">
                   {formatPct(control.sobrecostoPct)}
                 </td>
                 <td />
